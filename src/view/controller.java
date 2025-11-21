@@ -7,26 +7,19 @@ package view;
 import Controller.ControlRoom;
 import obs.observer;
 
+public class controller extends javax.swing.JFrame implements observer {
 
-public class controller extends javax.swing.JFrame implements observer{
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(controller.class.getName());
-    
-    static void defenceMsg (String sendMsg){
-        jTextArea4.setText(sendMsg);
-    
-    }
 
     private ControlRoom controlroom;
-    
+
     public controller(ControlRoom controlRoom) {
         initComponents();
-        this.controlroom=controlRoom;
+        this.controlroom = controlRoom;
         setTitle("Main Controller");
         setVisible(true);
     }
 
- 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -79,7 +72,7 @@ public class controller extends javax.swing.JFrame implements observer{
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setName("Main Controller"); // NOI18N
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Defence", "Helicopter", "Submarine", "Tank", " " }));
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All", "Helicopter", "Submarine", "Tank", " " }));
         jComboBox1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jComboBox1ActionPerformed(evt);
@@ -256,21 +249,33 @@ public class controller extends javax.swing.JFrame implements observer{
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
     private void btnSendControllRoomActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSendControllRoomActionPerformed
-        String sendMsg=txtSendMsg.getText();
-        controlroom.sendMessage(sendMsg);
+        String sendMsg = txtSendMsg.getText();
+        if (checkBoxPrivateSelector.isSelected()) {
+            String defenceName = jComboBox1.getSelectedItem().toString();
+            controlroom.sendPrivateMsg(sendMsg, defenceName);
+        } else {
+            controlroom.sendMessage(sendMsg);
+        }
     }//GEN-LAST:event_btnSendControllRoomActionPerformed
 
     private void checkBoxAreaClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkBoxAreaClearActionPerformed
         boolean areaClear = checkBoxAreaClear.isSelected();
         controlroom.setArea(areaClear);
-        
+
     }//GEN-LAST:event_checkBoxAreaClearActionPerformed
 
     private void jSlider1StateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_jSlider1StateChanged
-        int value=jSlider1.getValue();
+        int value = jSlider1.getValue();
         controlroom.setValue(value);
     }//GEN-LAST:event_jSlider1StateChanged
-
+    public static void defenceMsg(String msg) {
+        try {
+            javax.swing.text.Document doc = jTextArea4.getDocument();
+            doc.insertString(doc.getLength(), msg + "\n", null);
+            jTextArea4.setCaretPosition(doc.getLength());
+        } catch (javax.swing.text.BadLocationException e) {
+        }
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -295,7 +300,7 @@ public class controller extends javax.swing.JFrame implements observer{
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JSlider jSlider1;
     private javax.swing.JTextArea jTextArea2;
-    private javax.swing.JTextArea jTextArea4;
+    public static javax.swing.JTextArea jTextArea4;
     private javax.swing.JLabel lblViewAmmoC;
     private javax.swing.JLabel lblViewFuel;
     private javax.swing.JLabel lblViewSoldirec;
@@ -304,21 +309,23 @@ public class controller extends javax.swing.JFrame implements observer{
 
     @Override
     public void areaClear(boolean AreaClear) {
-        
+
     }
 
     @Override
     public void getMsg(String Msg) {
-        
+
     }
 
     @Override
     public void setPosition(int Position) {
-        
+
     }
 
+
+
     @Override
-    public void update() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void sendPrivateMsg(String defenceName, String msg) {
+        
     }
 }
